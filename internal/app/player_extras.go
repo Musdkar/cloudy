@@ -9,14 +9,18 @@ import (
 )
 
 // toggleLyricTrans shows or hides the translations of lyrics, and says
-// which, as the player bar's button does.
+// which, as the player bar's button does: Now Playing's and the desktop
+// lyrics' together.
 func (a *app) toggleLyricTrans() {
-	a.settings.LyricTrans = !a.settings.LyricTrans
-	if a.settings.LyricTrans {
+	on := !a.settings.LyricTrans
+	a.settings.LyricTrans = on
+	a.settings.DeskTrans = on
+	if on {
 		a.settings.LyricRoman = false // the one or the other under a line
 	}
 	a.changed()
-	if a.settings.LyricTrans {
+	a.fitDeskSize()
+	if on {
 		a.say("lyric-trans", "已显示歌词翻译")
 	} else {
 		a.say("lyric-trans", "已隐藏歌词翻译")

@@ -424,6 +424,9 @@ func (a *app) redraw() {
 	if a.deskWin != nil {
 		a.deskWin.Invalidate()
 	}
+	if a.desk.moreWin != nil {
+		a.desk.moreWin.Invalidate()
+	}
 	if a.miniWin != nil {
 		a.miniWin.Invalidate()
 	}

@@ -58,9 +58,14 @@ func TestLyricUnderIsOneOrTheOther(t *testing.T) {
 	if !a.settings.LyricRoman || a.settings.LyricTrans {
 		t.Fatalf("音译 chosen: trans %v roman %v", a.settings.LyricTrans, a.settings.LyricRoman)
 	}
+	a.settings.DeskTrans = false
 	a.toggleLyricTrans()
-	if !a.settings.LyricTrans || a.settings.LyricRoman || a.lyricUnder() != 1 {
-		t.Errorf("the bar's button left trans %v roman %v", a.settings.LyricTrans, a.settings.LyricRoman)
+	if !a.settings.LyricTrans || !a.settings.DeskTrans || a.settings.LyricRoman || a.lyricUnder() != 1 {
+		t.Errorf("the bar's button left trans %v desk %v roman %v", a.settings.LyricTrans, a.settings.DeskTrans, a.settings.LyricRoman)
+	}
+	a.toggleLyricTrans()
+	if a.settings.LyricTrans || a.settings.DeskTrans {
+		t.Errorf("the bar's button off left trans %v desk %v", a.settings.LyricTrans, a.settings.DeskTrans)
 	}
 	a.setLyricUnder(0)
 	if a.settings.LyricTrans || a.settings.LyricRoman {
